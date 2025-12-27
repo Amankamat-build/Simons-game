@@ -7,13 +7,15 @@ let start=false;
 let level=0;
 let h2=document.querySelector("h2");
 
-document.addEventListener("keydown",function(){
+
+document.addEventListener("keydown",startGame);
+function startGame(){
     if(start==false){
         console.log("game started");
         start=true;
+        levelUp();
     }
-    levelUp();
-})
+}
 function gameFlash(btn){
     btn.classList.add("flash");
     setTimeout(function(){
@@ -38,6 +40,7 @@ function checkAns(idx){
             document.querySelector("body").style.backgroundColor="red";
             setTimeout(function(){
                 document.querySelector("body").style.backgroundColor="white"; },150);
+                console.log("Wrong sequnce");
             reset();
         }
     }
@@ -60,7 +63,6 @@ function levelUp(){
     //random button flash.
     gameFlash(randBtn);
 }
-
 function btnPress(){
     let btn=this;
     userFlash(btn);
